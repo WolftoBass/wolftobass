@@ -1,0 +1,11 @@
+const audio=document.getElementById('audio'),title=document.getElementById('track-title'),artist=document.getElementById('track-artist'),playlist=document.getElementById('playlist'),playBtn=document.getElementById('play'),seek=document.getElementById('seek'),volume=document.getElementById('volume');
+let current=0;
+const fmt=s=>{if(!Number.isFinite(s))return '0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function load(i,autoplay=false){if(!TRACKS.length)return;current=(i+TRACKS.length)%TRACKS.length;const t=TRACKS[current];audio.src=t.src;title.textContent=t.title;artist.textContent=t.artist||'Artiste inconnu';render();if(autoplay)audio.play().catch(()=>{});}
+function render(){playlist.innerHTML='';document.getElementById('track-count').textContent=TRACKS.length+' TITRE'+(TRACKS.length>1?'S':'');if(!TRACKS.length){playlist.innerHTML='<p class="empty">Ta playlist est vide pour le moment.<br>Ajoute tes fichiers audio dans <code>assets/music/</code>, puis renseigne <code>tracks.js</code>.</p>';return;}TRACKS.forEach((t,i)=>{const row=document.createElement('div');row.className='track'+(i===current?' active':'');row.innerHTML='<span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="name"></span><button aria-label="Lire">▶</button>';row.querySelector('.name').textContent=t.title+' — '+(t.artist||'Artiste inconnu');row.onclick=()=>load(i,true);playlist.appendChild(row);});}
+playBtn.onclick=()=>{if(!TRACKS.length)return;if(!audio.src)load(0);if(audio.paused)audio.play().catch(()=>{});else audio.pause();};
+audio.onplay=()=>playBtn.textContent='Ⅱ';audio.onpause=()=>playBtn.textContent='▶';audio.onended=()=>load(current+1,true);
+document.getElementById('prev').onclick=()=>load(current-1,true);document.getElementById('next').onclick=()=>load(current+1,true);
+audio.ontimeupdate=()=>{seek.value=audio.duration?audio.currentTime/audio.duration*100:0;document.getElementById('current-time').textContent=fmt(audio.currentTime);document.getElementById('duration').textContent=fmt(audio.duration);};
+seek.oninput=()=>{if(audio.duration)audio.currentTime=Number(seek.value)/100*audio.duration;};volume.oninput=()=>audio.volume=Number(volume.value);audio.volume=.8;render();
+if(TRACKS.length)load(0);
