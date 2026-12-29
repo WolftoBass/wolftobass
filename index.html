@@ -1,31 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090914">
-  <meta name="description" content="WolftoBass — écoute ta musique.">
-  <title>WolftoBass — Music Player</title>
+  <meta name="description" content="WolftoBass — Ton univers musical.">
+  <title>WolftoBass — Premium Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <main class="shell">
-    <header class="topbar"><div class="brand"><span class="logo">W</span><span>WOLFTO<span class="accent">BASS</span></span></div><span class="tag">YOUR MUSIC SPACE</span></header>
+
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="logo">W</span>
+        <span>WOLFTO<span class="accent">BASS</span></span>
+      </a>
+      <span class="tag"><span class="live-dot"></span> YOUR MUSIC SPACE</span>
+    </header>
+
     <section class="hero">
       <p class="eyebrow">WELCOME TO YOUR SOUND</p>
-      <h1>Feel the <span class="accent">Bass.</span></h1>
-      <p class="intro">Toute ta musique, au même endroit.</p>
+      <h1>Feel the <span class="gradient-text">Bass.</span></h1>
+      <p class="intro">Toute ta musique. Une seule destination.</p>
     </section>
+
     <section class="player">
-      <div class="cover"><div class="cover-ring"></div><div class="cover-mark">W<span>♪</span></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="now"><p class="eyebrow">NOW PLAYING</p><h2 id="track-title">Bienvenue sur WolftoBass</h2><p id="track-artist">Ajoute tes morceaux pour commencer</p></div>
-      <audio id="audio" preload="metadata"></audio>
-      <div class="timeline"><span id="current-time">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
-      <div class="controls"><button id="prev" aria-label="Précédent">|◀</button><button id="play" class="play" aria-label="Lire">▶</button><button id="next" aria-label="Suivant">▶|</button></div>
-      <div class="volume"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+
+      <div class="cover">
+        <div class="cover-ring ring-one"></div>
+        <div class="cover-ring ring-two"></div>
+        <div class="cover-mark">W<span>♪</span></div>
+        <div class="equalizer">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="now">
+        <p class="eyebrow">NOW PLAYING</p>
+        <h2 id="track-title">Bienvenue sur WolftoBass</h2>
+        <p id="track-artist">Choisis un morceau pour commencer</p>
+      </div>
+
+      <audio id="audio" preload="metadata"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture></audio>
+
+      <div class="timeline">
+        <span id="current-time">0:00</span>
+        <input id="seek" type="range" min="0" max="100" value="0">
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="prev" aria-label="Morceau précédent">|◀</button>
+        <button id="play" class="play" aria-label="Lire">▶</button>
+        <button id="next" aria-label="Morceau suivant">▶|</button>
+      </div>
+
+      <div class="volume">
+        <span>VOLUME</span>
+        <input id="volume" type="range" min="0" max="1"
+          step="0.01" value="0.8">
+      </div>
+
+      <p id="player-message" class="player-message" aria-live="polite"></p>
+
     </section>
-    <section class="playlist-wrap"><div class="section-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Ta playlist</h2></div><span id="track-count">0 TITRE</span></div><div id="playlist" class="playlist"><p class="empty">Ta playlist est vide pour le moment.<br>Ajoute tes fichiers audio dans <code>assets/music/</code>, puis renseigne <code>tracks.js</code>.</p></div></section>
-    <footer>WOLFTOBASS <span>•</span> MADE FOR MUSIC</footer>
+
+    <section class="playlist-wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2>Ta playlist</h2>
+        </div>
+        <span id="track-count">0 TITRE</span>
+      </div>
+
+      <div id="playlist" class="playlist">
+        <p class="empty">Ta playlist apparaîtra ici.</p>
+      </div>
+    </section>
+
+    <footer>
+      WOLFTOBASS <span>•</span> MADE FOR MUSIC
+    </footer>
+
   </main>
-  <script src="tracks.js"></script><script src="player.js"></script>
-</body></html>
+
+  <script src="tracks.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
